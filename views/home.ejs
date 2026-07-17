@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moon Ground - Gunpla Store</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-body">
+
+    <nav class="navbar navbar-expand-lg glass-nav navbar-dark sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+                <div class="position-relative">
+                    <span style="font-size: 1.8rem;">🤖</span>
+                    <span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle"
+                          style="width: 8px; height: 8px; animation: blink 2s infinite;"></span>
+                </div>
+                <div class="d-flex flex-column">
+                    <span class="fw-bold text-white" style="font-family: 'Chakra Petch'; letter-spacing: 2px; line-height: 1;">MOON GROUND</span>
+                    <span class="text-white-60" style="font-size: 0.6rem; letter-spacing: 1px;">Hobby Store By พลากร</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list fs-1 text-white"></i>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+
+                <div class="d-flex align-items-center mt-3 mt-lg-0">
+
+                    <div class="nav-hud-group me-3">
+
+                        <div class="d-none d-lg-block text-end me-2 border-end border-secondary border-opacity-50 pe-3">
+                            <div class="d-flex align-items-center gap-2 justify-content-end">
+                                <span class="text-white-60" style="font-size: 0.6rem;"></span>
+                                <span class="text-white fw-bold text-uppercase" style="font-family: 'Chakra Petch';"><%= user.full_name %></span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 justify-content-end">
+                                <span class="badge bg-success bg-opacity-25 text-success border border-success rounded-0 p-0 px-1" style="font-size: 0.5rem;">ONLINE</span>
+                            </div>
+                        </div>
+
+                        <% if (user.role === 'admin') { %>
+                            <a href="/admin/dashboard" class="btn btn-sm btn-warning text-dark fw-bold rounded-0 d-flex align-items-center"
+                               style="font-family: 'Chakra Petch'; height: 32px;">
+                                <i class="bi bi-gear-fill me-1"></i> CMD
+                            </a>
+                        <% } else { %>
+                            <a href="/profile" class="btn btn-sm btn-outline-info rounded-0 d-flex align-items-center"
+                               style="font-family: 'Chakra Petch'; height: 32px; border: 1px solid var(--hud-cyan); color: var(--hud-cyan);">
+                                <i class="bi bi-person-bounding-box me-2"></i> PROFILE
+                            </a>
+                        <% } %>
+
+                    </div>
+                    <div class="vr bg-secondary opacity-25 me-3" style="height: 25px;"></div>
+                    <form action="/logout" method="POST" class="m-0">
+                        <button type="submit" class="btn btn-link text-danger p-0 hover-glow" title="System Shutdown">
+                            <i class="bi bi-power fs-4"></i>
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <style>
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+    </style>
+
+    <div class="container py-5">
+
+        <div class="d-flex justify-content-between align-items-end mb-5 border-bottom border-secondary border-opacity-25 pb-3">
+            <div>
+                <h1 class="display-5 fw-bold text-white mb-0" style="text-shadow: 0 0 15px rgba(37, 99, 235, 0.5);">NEW ARRIVALS 🚀</h1>
+                <p class="text-white-60 mt-2" style="font-family: 'Chakra Petch';"></p>
+            </div>
+            <div class="d-none d-md-block">
+                <span class="badge bg-dark border border-secondary rounded-0 px-3 py-2">
+                    TOTAL UNITS &nbsp; : &nbsp; <span class="text-warning fw-bold"><%= products.length %></span>
+                </span>
+            </div>
+        </div>
+
+        <% if (success) { %>
+            <div class="alert alert-success alert-dismissible fade show shadow-sm mb-4 rounded-0 border-start border-4 border-success" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i> <%= success %>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+
+        <% if (error) { %>
+            <div class="alert alert-danger alert-dismissible fade show shadow-sm mb-4 rounded-0 border-start border-4 border-danger" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> <%= error %>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+            <% if (products.length === 0) { %>
+                <div class="col-12 text-center py-5">
+                    <div class="display-1 text-white-60 opacity-25 mb-3">📦</div>
+                    <h3 class="text-white-60" style="font-family: 'Chakra Petch';">NO DATA FOUND</h3>
+                    <p class="text-white-60 small">SYSTEM IS UPDATING...</p>
+                </div>
+            <% } else { %>
+                <% products.forEach(product => { %>
+                    <div class="col">
+                        <div class="glass-product h-100 d-flex flex-column">
+                            <div class="product-img-wrapper position-relative bg-white" style="height: 250px; overflow: hidden;">
+                                <img src="<%= product.image_url || 'https://via.placeholder.com/300x300?text=No+Image' %>"
+
+                                     class="product-img w-100 h-100 object-fit-contain"
+                                     alt="<%= product.name %>">
+
+                                <div class="position-absolute top-0 end-0 p-2">
+                                    <% if (product.stock > 0) { %>
+                                        <span class="badge bg-success bg-opacity-75 rounded-0 px-2 py-1" style="font-family: 'Chakra Petch';">
+                                            STOCK: <%= product.stock %>
+                                        </span>
+                                    <% } else { %>
+                                        <span class="badge bg-danger rounded-0 px-2 py-1">SOLD OUT</span>
+                                    <% } %>
+                                </div>
+                            </div>
+
+                            <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                                <h5 class="card-title text-white fw-bold mb-2 text-truncate" style="font-family: 'Chakra Petch'; letter-spacing: 1px;">
+                                    <%= product.name %>
+                                </h5>
+                                <p class="card-text text-white-60 small mb-4 flex-grow-1">
+                                    <%= product.description %>
+                                </p>
+
+                                <div class="d-flex justify-content-between align-items-end mt-auto border-top border-secondary border-opacity-25 pt-3">
+                                    <div>
+                                        <span class="text-white-60 small d-block mb-1" style="font-size: 0.7rem;">UNIT PRICE</span>
+                                        <span class="text-price-glow">฿<%= product.price.toLocaleString() %></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-3 pt-0">
+                                <% if (product.stock > 0) { %>
+                                    <form action="/book/<%= product.id %>" method="POST">
+                                        <button type="submit" class="btn btn-primary w-100 shadow-lg"
+                                                onclick="return confirm('Confirm requisition of <%= product.name %>?')">
+                                            <i class="bi bi-cart-plus me-2"></i> BOOK NOW
+                                        </button>
+                                    </form>
+                                <% } else { %>
+                                    <button class="btn btn-outline-secondary w-100 rounded-0" disabled>UNAVAILABLE</button>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

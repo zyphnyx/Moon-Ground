@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Gunpla Shop</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="glass-card">
+        <div class="text-center mb-4">
+            <div class="display-4 mb-2">🚀</div>
+            <h3>เริ่มกันเลย!</h3>
+            <p class="text-white-60 small">สมัครสมาชิกเพื่อรับสิทธิพิเศษ</p>
+        </div>
+
+        <% if (error) { %>
+            <div class="alert alert-danger text-center shadow-sm"><i class="bi bi-exclamation-triangle me-2"></i><%= error %></div>
+        <% } %>
+        <% if (success) { %>
+            <div class="alert alert-success text-center shadow-sm">
+                <i class="bi bi-check-circle me-2"></i><%= success %> <br>
+                <a href="/login" class="fw-bold text-white text-decoration-underline">คลิกเพื่อเข้าสู่ระบบ</a>
+            </div>
+        <% } %>
+
+        <form action="/register" method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-0 position-absolute ps-3" style="z-index: 5; top: 10px;">
+                        <i class="bi bi-person-badge"></i>
+                    </span>
+                    <input type="text" name="username" class="form-control ps-5" required placeholder="ตั้งชื่อเท่ๆ (เช่น pilot01)">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">ชื่อ-นามสกุล</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-0 position-absolute ps-3" style="z-index: 5; top: 10px;">
+                        <i class="bi bi-person"></i>
+                    </span>
+                    <input type="text" name="full_name" class="form-control ps-5" required placeholder="เช่น อามุโร่ เรย์">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">อีเมล</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-0 position-absolute ps-3" style="z-index: 5; top: 10px;">
+                        <i class="bi bi-envelope"></i>
+                    </span>
+                    <input type="email" name="email" class="form-control ps-5" required placeholder="name@example.com">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">รหัสผ่าน</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-0 position-absolute ps-3" style="z-index: 5; top: 10px;">
+                        <i class="bi bi-key"></i>
+                    </span>
+                    <input type="password" name="password" class="form-control ps-5" required placeholder="••••••••">
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">ประเภทสมาชิก</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-0 position-absolute ps-3" style="z-index: 5; top: 10px;">
+                        <i class="bi bi-award"></i>
+                    </span>
+                    <select name="membership_type" class="form-select ps-5" style="cursor: pointer;">
+                        <option value="general">General (ฟรี)</option>
+                        <option value="vip">VIP (50 บาท - รู้ข่าวก่อนใคร!)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mb-4 shadow-lg">
+                ยืนยันการสมัคร
+            </button>
+        </form>
+
+        <div class="text-center">
+            <span class="text-white-60 small me-2">มีไอดีอยู่แล้ว?</span>
+            <a href="/login" class="text-decoration-none fw-bold">เข้าสู่ระบบเลย</a>
+        </div>
+    </div>
+</body>
+</html>

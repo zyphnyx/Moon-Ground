@@ -1,0 +1,420 @@
+/* =========================================
+   THEME: GUNDAM VER. KA (HIGH DETAIL)
+   ========================================= */
+:root {
+    /* Background & Base */
+    --bg-color: #111827;       /* Gray 900 (Darker, cleaner) */
+    --card-bg: rgba(17, 24, 39, 0.85); /* High Opacity Dark Glass */
+
+    /* Gundam Signature Colors */
+    --armor-white: #f3f4f6;    /* Off-white text */
+    --main-blue: #2563eb;      /* Hyper Blue (Primary) */
+    --warning-yellow: #fbbf24; /* Amber 400 (Accent) */
+    --alert-red: #ef4444;      /* Red 500 (Danger) */
+    --hud-cyan: #22d3ee;       /* Cyan (Secondary Glow) */
+
+    --border-tech: 1px solid rgba(37, 99, 235, 0.3);
+}
+
+/* Import Fonts: 'Chakra Petch' (Thai Tech Font) & Outfit */
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;600;700&family=Outfit:wght@300;400;700&display=swap');
+
+body {
+    background-color: var(--bg-color);
+    /* Grid พื้นหลังแบบ Blueprint */
+    background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    color: var(--armor-white);
+    font-family: 'Outfit', 'Chakra Petch', sans-serif; /* อ่านง่ายแต่ยังดูเท่ */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   AMBIENT LIGHTS (Engines)
+   ========================================= */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 50vw;
+    height: 50vw;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    opacity: 0.15; /* แสงจางๆ ไม่แย่งซีน */
+}
+body::before {
+    background: var(--main-blue);
+    top: -20%; left: -10%;
+}
+body::after {
+    background: var(--alert-red);
+    bottom: -20%; right: -10%;
+}
+
+/* =========================================
+   COMPONENT: ARMORED CARD (พระเอกของเรา)
+   ========================================= */
+.glass-card, .login-card, .register-card, .payment-card, .profile-card, .upgrade-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 3rem;
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+
+    /* กรอบหลัก: เส้นขอบเทาจางๆ + มุมโค้งเล็กน้อย */
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+
+    /* Shadow ให้ดูลอยตัวมีมิติ */
+    box-shadow: 0 20px 50px -10px rgba(0,0,0,0.8);
+
+    margin: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- DECORATION: TECH CORNERS (กรอบมุม 4 ด้าน) --- */
+/* เราจะไม่ตัดมุม (Clip-path) แต่จะวาดเส้นทับมุมแทน */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 12px;
+    padding: 2px; /* ความหนาของเส้นขอบ */
+
+    /* วาดเส้นมุม 4 มุม ด้วย Gradient */
+    background: linear-gradient(45deg,
+        var(--main-blue) 0%, var(--main-blue) 10%,
+        transparent 10%, transparent 90%,
+        var(--warning-yellow) 90%, var(--warning-yellow) 100%
+    );
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none; /* ให้คลิกทะลุได้ */
+}
+
+/* --- DECORATION: STRIPES (แถบด้านบน) --- */
+.glass-card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 20%; right: 20%;
+    height: 3px;
+    background: var(--main-blue);
+    box-shadow: 0 0 10px var(--main-blue);
+}
+
+/* =========================================
+   TYPOGRAPHY
+   ========================================= */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Chakra Petch', sans-serif; /* ฟอนต์ไทยแนวหุ่นยนต์ */
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.gradient-text {
+    background: linear-gradient(to right, #fff, #93c5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(37, 99, 235, 0.5);
+}
+
+/* =========================================
+   FORMS (Tactical Inputs)
+   ========================================= */
+.form-label {
+    color: var(--warning-yellow); /* ฉลากสีเหลืองเหมือนป้ายเตือน */
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    font-family: 'Chakra Petch', sans-serif;
+}
+
+.form-control, .form-select {
+    background: rgba(0, 0, 0, 0.4); /* พื้นหลังดำโปร่ง */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 3px solid rgba(255, 255, 255, 0.2); /* ขอบซ้ายหนา */
+    color: #fff;
+    padding: 0.8rem 1rem;
+    border-radius: 4px; /* โค้งน้อยๆ ให้ดูแข็งแรง */
+    font-family: 'Outfit', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    background: rgba(37, 99, 235, 0.1);
+    border-color: var(--main-blue);
+    border-left-color: var(--main-blue); /* ขอบซ้ายเปลี่ยนสี */
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    color: #fff;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* =========================================
+   FIX: DROPDOWN OPTIONS (แก้จอมองไม่เห็น)
+   ========================================= */
+
+/* บังคับให้รายการข้างในเป็นพื้นหลังสีเข้ม */
+.form-select option {
+    background-color: #111827; /* สีเดียวกับพื้นหลังเว็บ (Dark Gray) */
+    color: #ffffff;            /* ตัวหนังสือสีขาว */
+    padding: 10px;
+}
+
+/* (Optional) สำหรับ Browser ที่รองรับการ Hover ใน Option */
+.form-select option:hover,
+.form-select option:focus,
+.form-select option:active,
+.form-select option:checked {
+    background-color: var(--main-blue) !important; /* สีน้ำเงินตอนถูกเลือก */
+    color: #ffffff !important;
+}
+
+/* Input Icons */
+.input-group-text i {
+    color: var(--hud-cyan);
+    font-size: 1.2rem;
+    text-shadow: 0 0 5px var(--hud-cyan);
+}
+
+/* =========================================
+   BUTTONS (Main Thruster)
+   ========================================= */
+.btn-primary {
+    position: relative;
+    background: var(--main-blue);
+    color: #fff;
+    border: none;
+    padding: 1rem;
+    border-radius: 6px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    overflow: hidden;
+    transition: all 0.3s;
+
+    /* ตัดมุมขวาล่างเล็กน้อย */
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 95% 100%, 0 100%);
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.6); /* เงาสีน้ำเงินเข้ม */
+}
+
+/* Effect แสงเลเซอร์วิ่งผ่านปุ่ม */
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+}
+
+.btn-primary:hover::before {
+    left: 150%;
+    transition: 0.5s ease-in-out;
+}
+
+/* =========================================
+   DASHBOARD & PRODUCTS
+   ========================================= */
+.glass-nav {
+    background: rgba(17, 24, 39, 0.95);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+}
+/* เส้นสีแดงวิ่งใต้ Navbar */
+.glass-nav::after {
+    content: '';
+    /* เปลี่ยนจาก display: block เป็น position: absolute */
+    position: absolute;
+    bottom: 0;  /* สั่งให้ชิดขอบล่างสุด */
+    left: 0;    /* เริ่มจากซ้ายสุด */
+    width: 100%;
+    height: 2px; /* หรือ 3px ถ้าอยากให้หนาขึ้น */
+    /* สีเดิมที่คุณชอบ */
+    background: linear-gradient(90deg, var(--main-blue), var(--alert-red), var(--main-blue));
+    /* เพิ่ม z-index เพื่อให้มั่นใจว่าทับขอบล่าง */
+    z-index: 10;
+    box-shadow: 0 0 10px var(--alert-red); /* เพิ่มแสงเรืองๆ ให้เส้นดูมีพลัง */
+}
+
+.glass-product {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    transition: all 0.3s;
+
+    /* Decoration: Tech Lines */
+    background-image: linear-gradient(135deg, transparent 95%, var(--main-blue) 95%);
+}
+
+.glass-product:hover {
+    border-color: var(--main-blue);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 15px rgba(37, 99, 235, 0.2);
+}
+
+.text-price-glow {
+    color: var(--warning-yellow);
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+}
+
+/* =========================================
+   TABLES & PANELS
+   ========================================= */
+.glass-panel {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    /* มุม Tech 4 ด้าน */
+    background-image:
+        linear-gradient(var(--main-blue), var(--main-blue)),
+        linear-gradient(var(--main-blue), var(--main-blue)),
+        linear-gradient(var(--main-blue), var(--main-blue)),
+        linear-gradient(var(--main-blue), var(--main-blue));
+    background-repeat: no-repeat;
+    background-size: 2px 15px, 15px 2px;
+    background-position: top left, top left, bottom right, bottom right;
+    padding: 2rem;
+}
+
+.table-glass th {
+    color: var(--hud-cyan);
+    font-family: 'Chakra Petch', sans-serif;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.table-glass td {
+    color: #d1d5db;
+    vertical-align: middle;
+}
+
+/* =========================================
+   UTILITIES
+   ========================================= */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #111827; }
+::-webkit-scrollbar-thumb {
+    background: #374151;
+    border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--main-blue); }
+
+body.dashboard-body {
+    display: block !important;
+    height: auto !important;
+    overflow-y: auto !important;
+}
+
+/* =========================================
+   NAVBAR HUD (เพิ่มใหม่)
+   ========================================= */
+/* กรอบครอบข้อมูลผู้ใช้ด้านขวา */
+.nav-hud-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    /* ลูกเล่นขอบซ้ายขวา */
+    border-left: 3px solid var(--main-blue);
+    border-right: 3px solid var(--warning-yellow);
+    transform: skewX(-10deg); /* เอียงกรอบนิดๆ ให้ดูซิ่ง */
+}
+
+/* แก้ตัวหนังสือข้างในไม่ให้เอียงตามกรอบ */
+.nav-hud-group > * {
+    transform: skewX(10deg);
+}
+
+/* เส้นตกแต่งเพิ่มเติม */
+.glass-nav .container {
+    position: relative;
+}
+
+/* =========================================
+   FIX: TABLE GLASS (แก้ตารางขาวมองไม่เห็น)
+   ========================================= */
+
+.table-glass {
+    width: 100%;
+    margin-bottom: 0;
+    color: #e2e8f0; /* สีตัวหนังสือหลัก (เทาสว่าง) */
+    vertical-align: middle;
+    border-color: rgba(255, 255, 255, 0.1); /* สีเส้นคั่นบางๆ */
+
+    /* ⚠️ สำคัญ: ล้างค่าสีพื้นหลังของ Bootstrap ทิ้ง */
+    --bs-table-bg: transparent !important;
+    --bs-table-accent-bg: transparent !important;
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.02) !important;
+    --bs-table-hover-bg: rgba(37, 99, 235, 0.1) !important; /* สีตอนเอาเมาส์ชี้ (Blue Tint) */
+}
+
+/* หัวตาราง (Header) */
+.table-glass thead th {
+    background-color: rgba(0, 0, 0, 0.3); /* พื้นหลังหัวตารางเข้มหน่อย */
+    color: var(--hud-cyan); /* สีฟ้า Cyan แบบ HUD */
+    font-family: 'Chakra Petch', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 2px solid var(--main-blue);
+    padding: 1rem;
+    white-space: nowrap;
+}
+
+/* แถวข้อมูล (Body Rows) */
+.table-glass tbody td {
+    background-color: transparent !important; /* บังคับใส */
+    color: #cbd5e1; /* text-slate-300 */
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* เอฟเฟกต์ตอนเอาเมาส์ชี้แถว */
+.table-glass tbody tr {
+    transition: all 0.3s ease;
+}
+.table-glass tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    transform: scale(1.01); /* ขยายแถวนิดนึงให้ดู Interactive */
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+/* รูปภาพสินค้าในตาราง */
+.table-img-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #000;
+}

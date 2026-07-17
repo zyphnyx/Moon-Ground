@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Gunpla Shop</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body>
+    <div class="login-card">
+        <div class="text-center mb-4">
+            <div class="display-4 mb-2">🤖</div>
+            <h3>ยินดีต้อนรับกลับ!</h3>
+            <p class="text">Moon Ground Hobby Store!</p>
+        </div>
+
+        <% if (locals.success) { %>
+            <div class="alert alert-success text-center shadow-sm"><i class="bi bi-check-circle me-2"></i><%= success %></div>
+        <% } %>
+        <% if (error) { %>
+            <div class="alert alert-danger text-center shadow-sm"><i class="bi bi-exclamation-triangle me-2"></i><%= error %></div>
+        <% } %>
+
+        <form action="/login" method="POST">
+            <div class="mb-4">
+                <label class="form-label">อีเมล</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-0 position-absolute ps-3" style="z-index: 5; top: 10px;">
+                        <i class="bi bi-envelope"></i>
+                    </span>
+                    <input type="email" name="email" class="form-control ps-5" required placeholder="name@example.com">
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <label class="form-label mb-0">รหัสผ่าน</label>
+                    <a href="/forgot-password" class="text-decoration-none" style="font-size: 0.8rem;">ลืมรหัสผ่าน?</a>
+                </div>
+                <div class="input-group mt-2">
+                    <span class="input-group-text bg-transparent border-0 position-absolute text-muted ps-3" style="z-index: 5; top: 10px;">
+                        <i class="bi bi-lock"></i>
+                    </span>
+                    <input type="password" name="password" class="form-control ps-5" required placeholder="••••••••">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mb-4 shadow-lg">
+                เข้าสู่ระบบทันที
+            </button>
+        </form>
+
+        <div class="text-center">
+
+            <a href="/register" class="text-decoration-none fw-bold">สมัครสมาชิกใหม่</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

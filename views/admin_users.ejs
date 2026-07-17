@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>จัดการผู้ใช้งาน - Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4 bg-light">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>👥 รายชื่อบัญชีผู้ใช้ทั้งหมด</h2>
+            <a href="/admin/dashboard" class="btn btn-secondary">กลับ Dashboard</a>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>ชื่อ-นามสกุล</th>
+                                <th>อีเมล</th>
+                                <th>สถานะ (Role)</th>
+                                <th>ประเภท</th>
+                                <th>ค่าสมัครที่ชำระ</th>
+                                <th>วันที่สมัคร</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% usersList.forEach(u => { %>
+                                <tr>
+                                    <td><%= u.id %></td>
+                                    <td><%= u.username %></td>
+                                    <td><%= u.full_name %></td>
+                                    <td><%= u.email %></td>
+                                    <td>
+                                        <% if (u.role === 'admin') { %>
+                                            <span class="badge bg-danger">Admin</span>
+                                        <% } else { %>
+                                            <span class="badge bg-success">Customer</span>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (u.membership_type === 'vip') { %>
+                                            <span class="badge bg-warning text-dark">VIP</span>
+                                        <% } else { %>
+                                            <span class="badge bg-secondary">General</span>
+                                        <% } %>
+                                    </td>
+                                    <td><%= u.application_fee %> บาท</td>
+                                    <td><%= new Date(u.created_at).toLocaleDateString('th-TH') %></td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-muted mt-3">
+                    จำนวนผู้ใช้งานทั้งหมด: <strong><%= usersList.length %></strong> คน
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
